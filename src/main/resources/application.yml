@@ -1,0 +1,19 @@
+ai:
+  openai:
+    base_url: https://openai.inference.de-txl.ionos.com
+    api-key: ${API_KEY_FROM_FILE}
+    chat:
+      options:
+        # TODO: replace with the real model id that IONOS expects
+        #model: ""
+        model: meta-llama/Llama-3.3-70B-Instruct
+
+# Map "ai.*" to Spring AI's expected properties
+spring:
+  ai:
+    openai:
+      base-url: ${ai.openai.base_url}
+      api-key: ${ai.openai.api-key}
+      chat:
+        options:
+          model: ${ai.openai.chat.options.model}
